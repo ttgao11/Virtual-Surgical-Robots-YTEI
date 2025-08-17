@@ -1,0 +1,48 @@
+{
+  "name": "AMBF dVRK Development",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": ".."
+  },
+  
+  "workspaceFolder": "/workspaces/gesture-surg-robot",
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspaces/gesture-surg-robot,type=bind,consistency=cached",
+  
+  "features": {
+    "ghcr.io/devcontainers/features/git:1": {},
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+  
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-vscode.cpptools",
+        "ms-vscode.cmake-tools",
+        "ms-python.python",
+        "redhat.vscode-yaml"
+      ],
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash"
+      }
+    }
+  },
+  
+  "forwardPorts": [],
+  
+  "postCreateCommand": "make deps && git submodule update --init --recursive && make build-ambf",
+  
+  "remoteUser": "vscode",
+  
+  "mounts": [
+    "source=/tmp/.X11-unix,target=/tmp/.X11-unix,type=bind,consistency=cached"
+  ],
+  
+  "containerEnv": {
+    "DISPLAY": "${localEnv:DISPLAY}"
+  },
+  
+  "runArgs": [
+    "--net=host",
+    "--privileged"
+  ]
+} 
