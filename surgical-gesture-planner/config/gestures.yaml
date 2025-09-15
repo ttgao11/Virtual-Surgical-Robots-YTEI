@@ -1,0 +1,17 @@
+# High-level gesture → canonical intent
+mappings:
+  pinch:
+    action: clamp
+    target_hint: nearest_vessel
+  open_palm:
+    action: retract
+    target_hint: nearest_tissue
+  fist:
+    action: stop
+    target_hint: none
+  point:
+    action: move_to
+    target_hint: screen_pointer
+  okay:
+    action: cut
+    target_hint: marked_region
